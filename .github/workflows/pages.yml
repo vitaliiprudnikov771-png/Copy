@@ -32,6 +32,8 @@ jobs:
           test -f /tmp/chesstars-source/ChesStars-main/package.json
           cp -a /tmp/chesstars-source/ChesStars-main/. .
           test -f package-lock.json
+          git apply --check .github/chesstars-site-overrides.patch
+          git apply .github/chesstars-site-overrides.patch
           rm -f ChesStars-main.zip
 
       - name: Set up Node.js
