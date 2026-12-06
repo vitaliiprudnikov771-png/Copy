@@ -197,7 +197,7 @@ replace_once(
                     icon={<span className="text-[22px]">📦</span>}
                     title="Скачать файл"
                     subtitle="Сохранить ZIP-архив на устройство"
-                    onClick={() => openExternal("https://github.com/vitaliiprudnikov771-png/Copy/releases/download/brawl-draft-assistant-v0.4.12/brawl-draft-assistant-v0.4.12.zip")}
+                    onClick={() => openExternal("https://github.com/vitaliiprudnikov771-png/Copy/releases/download/brawl-draft-assistant-v0.4.13/brawl-draft-assistant-v0.4.13.zip")}
                     trailing={<ExternalLink size={22} className="shrink-0 text-faint" />}
                   />
                 </section>
