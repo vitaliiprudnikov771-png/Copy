@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "brawl-draft-assistant",
   "version": "0.4.13",
-  "description": "Chat-native Brawl Stars draft coach with an in-chat heuristic draft engine, tactical co-analysis, sequential individual Top 10 pick recommendations, and a dark LIVE board.",
+  "description": "Chat-native Brawl Stars draft coach with sequential individual Top 10 pick recommendations and second-slot synergy recalculation.",
   "author": {
     "name": "INK"
   },
@@ -26,10 +26,12 @@
     "copy briefing",
     "draft update input",
     "confirmed picks",
-    "pair-aware top 20",
     "consecutive picks",
     "chat-native engine",
-    "heuristic ranking"
+    "heuristic ranking",
+    "individual picks",
+    "sequential Top 10",
+    "second-slot synergy"
   ],
   "extensions": {
     "com.openai": {
