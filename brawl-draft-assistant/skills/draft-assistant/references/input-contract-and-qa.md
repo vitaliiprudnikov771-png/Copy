@@ -138,3 +138,17 @@ These are prompt-contract checks, not executable UI tests. The package is prompt
 - The assistant note is separated from engine scores and does not introduce a second overlapping candidate list.
 - The existing in-chat board, setup flow, update control, pair table, and teammate brief remain in the same order.
 - Palette update keeps Blue and Red distinguishable and maintains high contrast on phone-sized layouts.
+
+
+## v0.4.13 — sequential individual-pick regression override
+
+The previous pair-table tests are superseded for Blue consecutive turns. The assistant must recommend one slot at a time, never a ready-made pair or 3v3 composition.
+
+| ID | Input / condition | Expected result |
+|---|---|---|
+| S57 | Blue is due for the first of two consecutive picks | Show up to 10 unique individual candidates for this slot only; no pair table or composition |
+| S58 | Blue confirms the first pick | Mark only that slot OBSERVED and recompute up to 10 individual candidates for the second slot |
+| S59 | Second-slot Top 10 is generated | Every candidate is evaluated against the actual confirmed first Blue pick, map/mode, bans, and revealed Red picks |
+| S60 | First pick is not confirmed | Do not assume it; do not generate a second-slot list based on a hypothetical first pick |
+| S61 | User asks which brawler to pick | Answer with individual candidates for the current legal slot, not a team composition |
+| S62 | Consecutive Blue segment completes | Mark both confirmed picks OBSERVED, close the segment, and advance the snake order |
