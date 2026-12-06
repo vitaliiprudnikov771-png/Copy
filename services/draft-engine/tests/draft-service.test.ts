@@ -72,6 +72,16 @@ describe('draft service state validation',()=>{
       ...base,blueBans:['TEST_BRAWLER_1','TEST_BRAWLER_1','TEST_BRAWLER_3']
     },meta,index)).toThrow(/more than once/);
   });
+  it('waits for the final Red pick when Blue has already filled all three slots',()=>{
+    const result=buildDraftAnalysis({
+      ...base,firstPick:'BLUE',
+      bluePicks:['TEST_BRAWLER_7','TEST_BRAWLER_8','TEST_BRAWLER_9'],
+      redPicks:['TEST_BRAWLER_10','TEST_BRAWLER_11']
+    },meta,index) as any;
+    expect(result.phase).toBe('WAITING_FOR_FINAL_RED_PICK');
+    expect(result.bluePicksComplete).toBe(true);
+    expect(result.redPicksRemaining).toBe(1);
+  });
   it('returns a complete state after all six picks',()=>{
     const result=buildDraftAnalysis({
       ...base,firstPick:'RED',

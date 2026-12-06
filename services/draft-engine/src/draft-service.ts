@@ -242,17 +242,17 @@ function isBlueDoublePick(state: DraftState): boolean {
   const next = totalPicked(state) + 1;
   return next < 6 && sideOfPick(state, next) === 'ally' && sideOfPick(state, next + 1) === 'ally';
 }
-function aggregatePairs(idx: MetaIndex, branches: Branch[], language: Lang, maxRows = 20) {
+function aggregatePairs(idx: MetaIndex, branches: Branch[], language: Lang, i18n: EngineI18n, maxRows = 20) {
   type PairAgg = {first: Candidate; second: Candidate; count: number; score: number; firstScore: number; secondScore: number};
   const all = new Map<string, PairAgg>();
   for (const branch of branches) {
     const firstState = setBluePickActive(branch.state);
-    const firstCandidates = pickRecommendations(idx, firstState, 30);
+    const firstCandidates = pickRecommendations(idx, firstState, 30, i18n);
     for (const first of firstCandidates) {
       const afterFirst = applyPick(firstState, first.id);
       if (afterFirst.ally.length !== firstState.ally.length + 1) continue;
       if (sideOfPick(afterFirst, totalPicked(afterFirst) + 1) !== 'ally') continue;
-      const secondCandidates = pickRecommendations(idx, afterFirst, 30);
+      const secondCandidates = pickRecommendations(idx, afterFirst, 30, i18n);
       for (const second of secondCandidates) {
         if (first.id === second.id) continue;
         const key = `${first.id}>${second.id}`;
@@ -323,6 +323,22 @@ export function buildDraftAnalysis(input: DraftInput, meta: BrawlMeta, idx: Meta
   }
 
   const currentPicker: Side = sideOfPick(state,totalPicks+1);
+  let nextBlueGlobalPickNumber: number | null = null;
+  for(let n=totalPicks+1;n<=6;n++){
+    if(sideOfPick(state,n)==='ally'){nextBlueGlobalPickNumber=n;break;}
+  }
+  if(nextBlueGlobalPickNumber===null){
+    return {
+      phase:'WAITING_FOR_FINAL_RED_PICK',
+      nextAction:'record_final_red_pick',
+      map:state.mapName,
+      mode:state.mode,
+      firstPick:input.firstPick,
+      bluePicksComplete:true,
+      redPicksRemaining:3-state.enemy.length,
+      message:'Blue has completed all three picks. Record the final observed Red pick; there is no further Blue pick to recommend.'
+    };
+  }
   const branches = branchUntilBlue(state,idx,i18n);
   if (branches.length===0) throw new Error('The board is complete or no valid projected Red response line remains.');
   const languageLimit = Math.min(10,Math.max(1,input.limit??10));
@@ -341,10 +357,7 @@ export function buildDraftAnalysis(input: DraftInput, meta: BrawlMeta, idx: Meta
     phase:'PICK',nextAction:'pick_blue_brawler',map:state.mapName,mode:state.mode,firstPick:input.firstPick,
     observedPicks:{blue:state.ally.length,red:state.enemy.length},
     currentPicker:currentPicker==='ally'?'BLUE':'RED',
-    nextBlueGlobalPickNumber:(()=>{
-      for(let n=totalPicks+1;n<=6;n++) if(sideOfPick(state,n)==='ally') return n;
-      return null;
-    })(),
+    nextBlueGlobalPickNumber,
     projection:{
       type:branches.some(branch=>branch.redResponses.length>0)?'PROJECTED_RED_RESPONSES':'DIRECT',
       scenarioCount:branches.length,redThreatCandidatesPerTurn:3,
@@ -360,7 +373,7 @@ export function buildDraftAnalysis(input: DraftInput, meta: BrawlMeta, idx: Meta
     pairRanking:doublePick&&(input.includePairs??true)?{
       source:'derived two-slot planner; each slot evaluated by the original ChesStars engine',
       formula:'0.55 × first-slot engine score + 0.45 × second-slot engine score',
-      disjointRows:true,pairs:aggregatePairs(idx,branches,language,20)
+      disjointRows:true,pairs:aggregatePairs(idx,branches,language,i18n,20)
     }:null
   };
 }

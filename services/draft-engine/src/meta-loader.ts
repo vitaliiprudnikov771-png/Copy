@@ -47,7 +47,7 @@ export async function getMetaSnapshot():Promise<MetaSnapshot>{
   refreshInFlight=refreshMeta().catch(error=>{
     if(snapshot){
       console.warn('[draft-engine] metadata refresh failed; using last-known-good snapshot:',error);
-      snapshot={...snapshot,stale:true};
+      snapshot={...snapshot,fetchedAt:Date.now(),stale:true};
       return snapshot;
     }
     throw error;
