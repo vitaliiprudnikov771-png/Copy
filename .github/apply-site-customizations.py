@@ -171,4 +171,32 @@ for relative_path, replacements in locale_replacements.items():
     for old, new in replacements.items():
         replace_once(relative_path, old, new)
 
+
+# Add a dedicated Brawl Draft Assistant guide inside the Mini App's About page.
+# The archive is downloaded directly from the Telegram Mini App; the ChatGPT
+# prompt assumes the user will attach that already-downloaded archive manually.
+replace_once(
+    "src/components/AboutView.tsx",
+    "          {/* 项目说明 */}",
+    """          {/* Brawl Draft Assistant: package download and ChatGPT setup prompt */}
+          <Group label="Brawl Draft Assistant">
+            <Row
+              icon={<span className="text-[22px]">📦</span>}
+              title="Скачать файл"
+              subtitle="Сохранить архив на устройство"
+              onClick={() => openExternal("https://github.com/vitaliiprudnikov771-png/Copy/releases/download/brawl-draft-assistant-v0.4.12/brawl-draft-assistant-v0.4.12.zip")}
+              trailing={<ExternalLink size={22} className="shrink-0 text-faint" />}
+            />
+            <Row
+              icon={<span className="text-[22px]">🤖</span>}
+              title="Открыть промт в ChatGPT"
+              subtitle="Создать личную копию плагина"
+              onClick={() => openExternal("https://chatgpt.com/?q=" + encodeURIComponent("Создай отдельный приватный плагин Brawl Draft Assistant в моем аккаунте с помощью Plugin Creator. Я прикреплю к этому чату архив проекта, который уже сохранен на моем устройстве. Используй именно приложенный архив как единственный источник файлов. Не скачивай файлы из GitHub или других сайтов. Не проси подключать GitHub, вводить GitHub account, token или API key, а также не используй Render или внешний backend.\\n\\nПеред созданием проверь содержимое архива, оба манифеста plugin.json и .codex-plugin/plugin.json, наличие всех файлов skills и references. Сохрани структуру проекта, название Brawl Draft Assistant, все правила драфта, порядок пиков, логику пар, инструкции LIVE board и обновления. Не переписывай проект в упрощенный универсальный промт.\\n\\nИспользуй Plugin Creator для создания отдельной приватной копии в моем аккаунте. После создания проверь метаданные плагина и сообщи ссылку. Если Plugin Creator не может обработать прикрепленный архив, не заявляй об успешном создании и точно объясни, что не получилось."))}
+              trailing={<ExternalLink size={22} className="shrink-0 text-faint" />}
+            />
+          </Group>
+
+          {/* 项目说明 */}""",
+)
+
 print("Applied ChesStars site customizations.")
