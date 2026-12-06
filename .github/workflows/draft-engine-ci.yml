@@ -1,0 +1,28 @@
+name: Draft engine CI
+
+on:
+  push:
+    branches: [draft-engine-integration]
+    paths:
+      - 'services/draft-engine/**'
+      - '.github/workflows/draft-engine-ci.yml'
+  pull_request:
+    branches: [draft-engine-integration]
+    paths:
+      - 'services/draft-engine/**'
+      - '.github/workflows/draft-engine-ci.yml'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/draft-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm test
