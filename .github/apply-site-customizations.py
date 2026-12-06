@@ -178,22 +178,42 @@ for relative_path, replacements in locale_replacements.items():
 replace_once(
     "src/components/AboutView.tsx",
     "          {/* 项目说明 */}",
-    """          {/* Brawl Draft Assistant: package download and ChatGPT setup prompt */}
+    """          {/* Brawl Draft Assistant: one expandable instruction with two steps */}
           <Group label="Brawl Draft Assistant">
-            <Row
-              icon={<span className="text-[22px]">📦</span>}
-              title="Скачать файл"
-              subtitle="Сохранить архив на устройство"
-              onClick={() => openExternal("https://github.com/vitaliiprudnikov771-png/Copy/releases/download/brawl-draft-assistant-v0.4.12/brawl-draft-assistant-v0.4.12.zip")}
-              trailing={<ExternalLink size={22} className="shrink-0 text-faint" />}
-            />
-            <Row
-              icon={<span className="text-[22px]">🤖</span>}
-              title="Инструкция плагина в ChatGPT"
-              subtitle="Открыть инструкцию для создания плагина"
-              onClick={() => openExternal("https://chatgpt.com/?q=" + encodeURIComponent("Создай отдельный приватный плагин Brawl Draft Assistant в моем аккаунте с помощью Plugin Creator. Я прикреплю к этому чату архив проекта, который уже сохранен на моем устройстве. Используй именно приложенный архив как единственный источник файлов. Не скачивай файлы из GitHub или других сайтов. Не проси подключать GitHub, вводить GitHub account, token или API key, а также не используй Render или внешний backend.\\n\\nПеред созданием проверь содержимое архива, оба манифеста plugin.json и .codex-plugin/plugin.json, наличие всех файлов skills и references. Сохрани структуру проекта, название Brawl Draft Assistant, все правила драфта, порядок пиков, логику пар, инструкции LIVE board и обновления. Не переписывай проект в упрощенный универсальный промт.\\n\\nИспользуй Plugin Creator для создания отдельной приватной копии в моем аккаунте. После создания проверь метаданные плагина и сообщи ссылку. Если Plugin Creator не может обработать прикрепленный архив, не заявляй об успешном создании и точно объясни, что не получилось."))}
-              trailing={<ExternalLink size={22} className="shrink-0 text-faint" />}
-            />
+            <details className="overflow-hidden">
+              <summary className="list-row cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                <span className="text-[22px]">🤖</span>
+                <span className="min-w-0 flex-1">
+                  <span className="list-title">Инструкция плагина в ChatGPT</span>
+                  <span className="list-subtitle">Скачать архив и создать личную копию</span>
+                </span>
+                <span className="shrink-0 text-faint">⌄</span>
+              </summary>
+              <div className="space-y-4 px-4 pb-4">
+                <section className="space-y-2">
+                  <h3 className="text-sm font-semibold">1. Скачать архив</h3>
+                  <p className="text-sm text-secondary">Сначала сохраните ZIP-архив Brawl Draft Assistant на устройство. Он содержит файлы плагина, инструкции и материалы, которые понадобятся ChatGPT для создания вашей личной копии.</p>
+                  <Row
+                    icon={<span className="text-[22px]">📦</span>}
+                    title="Скачать файл"
+                    subtitle="Сохранить ZIP-архив на устройство"
+                    onClick={() => openExternal("https://github.com/vitaliiprudnikov771-png/Copy/releases/download/brawl-draft-assistant-v0.4.12/brawl-draft-assistant-v0.4.12.zip")}
+                    trailing={<ExternalLink size={22} className="shrink-0 text-faint" />}
+                  />
+                </section>
+                <section className="space-y-2">
+                  <h3 className="text-sm font-semibold">2. Создать плагин в ChatGPT</h3>
+                  <p className="text-sm text-secondary">Откройте ChatGPT по кнопке ниже, прикрепите скачанный ZIP-архив к чату и отправьте подготовленную инструкцию. ChatGPT должен использовать именно приложенный архив для создания отдельного приватного плагина.</p>
+                  <Row
+                    icon={<span className="text-[22px]">💬</span>}
+                    title="Открыть инструкцию в ChatGPT"
+                    subtitle="Прикрепите ZIP и отправьте запрос"
+                    onClick={() => openExternal("https://chatgpt.com/?q=" + encodeURIComponent("Создай отдельный приватный плагин Brawl Draft Assistant в моем аккаунте с помощью Plugin Creator. Я прикреплю к этому чату архив проекта, который уже сохранен на моем устройстве. Используй именно приложенный архив как единственный источник файлов. Не скачивай файлы из GitHub или других сайтов. Не проси подключать GitHub, вводить GitHub account, token или API key, а также не используй Render или внешний backend.\\n\\nПеред созданием проверь содержимое архива, оба манифеста plugin.json и .codex-plugin/plugin.json, наличие всех файлов skills и references. Сохрани структуру проекта, название Brawl Draft Assistant, все правила драфта, порядок пиков, логику пар, инструкции LIVE board и обновления. Не переписывай проект в упрощенный универсальный промт.\\n\\nИспользуй Plugin Creator для создания отдельной приватной копии в моем аккаунте. После создания проверь метаданные плагина и сообщи ссылку. Если Plugin Creator не может обработать прикрепленный архив, не заявляй об успешном создании и точно объясни, что не получилось."))}
+                    trailing={<ExternalLink size={22} className="shrink-0 text-faint" />}
+                  />
+                </section>
+              </div>
+            </details>
           </Group>
 
           {/* 项目说明 */}""",
