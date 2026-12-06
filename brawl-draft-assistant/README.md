@@ -1,39 +1,33 @@
-# Brawl Draft Assistant (v0.4.12)
+# Brawl Draft Assistant
 
-Private, chat-native Brawl Stars Ranked draft assistant. Blue is always the user; Red is the opponent. The entire workflow is designed to run in ChatGPT. No separate website, Render service, or external backend is part of this version.
+**Version:** 0.4.12  
+**Maintainer:** INK  
+**Package:** ChatGPT-native Brawl Stars Ranked draft assistant
 
-## What changed in v0.4.12
+This directory contains a distributable copy of the Brawl Draft Assistant plugin package: manifests, draft skills, ranking/evidence rules, and LIVE presentation instructions.
 
-Added a ChatGPT-native heuristic draft engine. It evaluates legal candidates and double-pick pairs using a consistent rubric for map fit, mode/objective fit, matchups against confirmed enemies, team synergy, role coverage, and pick safety. ChatGPT then explains the recommendation and its trade-offs.
+## Create your own ChatGPT copy
 
-The engine is an in-chat reasoning procedure, not an executable copy of ChesStars' TypeScript engine. Its scores are labelled `HEURISTIC SCORE`; they are not win rates, measured pick rates, or live statistics. No external server is required.
+1. Open the [ChatGPT creation chat](https://chatgpt.com/?q=Create%20my%20own%20private%20copy%20of%20the%20INK%20Brawl%20Draft%20Assistant%20plugin.%20Use%20the%20official%20Plugin%20Creator%20tool.%20Download%20the%20exact%20plugin%20archive%20from%20https%3A%2F%2Fgithub.com%2Fvitaliiprudnikov771-png%2FCopy%2Freleases%2Fdownload%2Fbrawl-draft-assistant-v0.4.12%2Fbrawl-draft-assistant-v0.4.12.zip.%20Do%20not%20rewrite%20or%20simplify%20the%20project.%20Inspect%20the%20archive%2C%20validate%20the%20manifests%20and%20skills%2C%20then%20create%20a%20separate%20private%20plugin%20in%20my%20account.%20If%20Plugin%20Creator%20is%20not%20available%2C%20explain%20the%20exact%20manual%20steps%20without%20claiming%20it%20was%20created.).
+2. Send the prefilled message.
+3. ChatGPT will use Plugin Creator if the tool is available to that account. The resulting plugin belongs to that user and is private by default.
 
-## Setup and LIVE flow
+The release ZIP will be attached by the repository's GitHub Actions workflow after it runs.
 
-The setup form includes map, mode, first-pick side, three bans for each team, plus optional fields for picks that have already happened (Blue 1–3 and Red 1–3). The form does not show recommendations before Start.
+## Included features
 
-After Start, the LIVE panel shows the observed board, next legal turn, update input, active recommendations, ChatGPT analysis, and teammate brief. Query-only requests never update observed slots. Unknown picks remain unknown.
+- Blue/Red bans and picks with snake draft order.
+- Up to 10 candidates for a single Blue pick.
+- Up to 20 disjoint recommended pairs for consecutive Blue picks.
+- Recalculation after each confirmed pick.
+- Waiting for both consecutive Red picks; no invented opponent picks.
+- Map/mode fit, counter matchups, team synergy, role coverage, and pick safety.
+- Compact dark LIVE board, update input, and teammate briefing.
 
-## Draft order
+## Accuracy boundary
 
-| First-pick side | Global order | Blue turns |
-|---|---|---|
-| Blue | Blue 1 → Red 1 → Red 2 → Blue 2 → Blue 3 → Red 3 | 1, 4, 5 |
-| Red | Red 1 → Blue 1 → Blue 2 → Red 2 → Red 3 → Blue 3 | 2, 3, 6 |
+The Chat-native Draft Engine is a heuristic reasoning procedure. Scores are labelled HEURISTIC SCORE; they are not measured win rates, official pick rates, or live statistics. This package does not execute the original ChesStars TypeScript ranking engine or its live metadata feed.
 
-The assistant waits for both consecutive Red picks to be confirmed before advancing. It never invents opponent picks.
+## Attribution
 
-## Recommendations
-
-- Single Blue pick: up to 10 legal candidates.
-- Two consecutive Blue picks: up to 20 complete pairs, not 20 unrelated names.
-- Pair rows are disjoint across the whole table; a brawler appears at most once.
-- After the first Blue pick is confirmed, the pair table disappears and the second slot is recalculated.
-- All bans and confirmed picks are excluded.
-- If evidence is weak or data is missing, show fewer candidates and lower confidence rather than fabricate facts.
-
-## Evidence boundary
-
-The package does not execute the original ChesStars `draftEngine.ts` and does not include its live metadata/statistics feed. The in-chat engine uses an explicit heuristic rubric and must never present its estimates as measured game statistics. Current meta or roster claims that require fresh data should be verified separately.
-
-Reference project: https://github.com/Dhik0/ChesStars-Web. Unofficial fan-made companion; not affiliated with Supercell or ChesStars maintainers.
+Unofficial fan-made companion inspired by [Dhik0/ChesStars-Web](https://github.com/Dhik0/ChesStars-Web). See LICENSE and THIRD_PARTY_NOTICES.md. No affiliation with Supercell or ChesStars maintainers.
