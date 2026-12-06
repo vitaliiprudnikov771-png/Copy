@@ -1,0 +1,48 @@
+{
+  "interface": {
+    "displayName": "Brawl Draft Assistant",
+    "shortDescription": "Draft board + AI engine",
+    "longDescription": "A chat-native Brawl Stars Ranked draft coach. Preserves the existing dark LIVE board, Blue/Red rules, duplicate-safe double-pick pairs, and update flow. Includes a ChatGPT-native heuristic ranking layer for map fit, mode fit, counters, team synergy, role coverage, and pick safety. No separate website or server is required. Scores are heuristic estimates, not measured win rates or live game statistics.",
+    "developerName": "INK",
+    "category": "Entertainment",
+    "capabilities": [
+      "Image input"
+    ],
+    "defaultPrompt": [
+      "Открой тёмную форму драфта. После старта показывай LIVE-доску и поле обновления. Если у синих два последовательных пика, показывай до 20 ПАР: первый рекомендуемый боец → второй рекомендуемый боец, с короткой причиной для каждой пары. Не показывай просто 20 одиночных бойцов. Оба предложения остаются RECOMMENDED и не заполняют реальные слоты. После подтверждения первого пика пересчитай варианты только для второго слота с учётом фактического первого бойца. Сохраняй компактный стабильный интерфейс без повторов и лишних анимаций. Никогда не выдумывай пики красных. После рекомендаций добавляй отдельный короткий разбор от ChatGPT: синергия, слабые места и вероятный ответ соперника. Не подменяй фактический рейтинг движка своими догадками и не выдавай предположения за статистику. Для каждого драфта обязательно применяй встроенный Chat-native Draft Engine: пошаговую оценку легальных кандидатов и пар по карте, режиму, контрпикам, синергии, ролям и порядку пика. Это внутренняя логика ChatGPT, не внешний сервер. Помечай числовую оценку как HEURISTIC SCORE, а не как win rate или статистику."
+    ],
+    "brandColor": "#3B82F6"
+  },
+  "name": "brawl-draft-assistant",
+  "version": "0.4.12",
+  "description": "Chat-native Brawl Stars draft coach with an in-chat heuristic draft engine, tactical co-analysis, pair-aware recommendations, and a dark LIVE board.",
+  "author": {
+    "name": "INK"
+  },
+  "keywords": [
+    "Brawl Stars",
+    "Ranked",
+    "draft",
+    "brawlers",
+    "picks",
+    "bans",
+    "ChesStars",
+    "top 10",
+    "in-chat setup",
+    "Blue team",
+    "first pick",
+    "snake draft",
+    "counter picks",
+    "dark theme",
+    "team briefing",
+    "embedded teammate message",
+    "copy briefing",
+    "draft update input",
+    "confirmed picks",
+    "pair-aware top 20",
+    "consecutive picks",
+    "chat-native engine",
+    "heuristic ranking"
+  ],
+  "skills": "./skills"
+}
