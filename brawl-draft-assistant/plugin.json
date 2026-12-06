@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "brawl-draft-assistant",
-  "version": "0.4.12",
-  "description": "Chat-native Brawl Stars draft coach with an in-chat heuristic draft engine, tactical co-analysis, pair-aware recommendations, and a dark LIVE board.",
+  "version": "0.4.13",
+  "description": "Chat-native Brawl Stars draft coach with an in-chat heuristic draft engine, tactical co-analysis, sequential individual Top 10 pick recommendations, and a dark LIVE board.",
   "author": {
     "name": "INK"
   },
