@@ -120,7 +120,7 @@ Only after the start gate has been passed, and only when Blue is the legal next 
 - Do not show a Blue Top 10 during Red's turn.
 - Keep likely enemy responses separate and label them `PROJECTED`; never put them into observed slots.
 
-For every single-slot candidate, give a concise map/team reason, matchup against already revealed Red picks (`favourable`, `even`, `unfavourable`, or `unknown`), counter-risk from a plausible next Red response (`low`, `medium`, `high`, or `unknown`), and a role/team-composition note when material. Expand the top three; keep the rest concise. Consecutive-pick turns are governed exclusively by §18: show complete proposed pairs before the first pick is confirmed, then only second-slot candidates after confirmation.
+For every single-slot candidate, give a concise map/team reason, matchup against already revealed Red picks (`favourable`, `even`, `unfavourable`, or `unknown`), counter-risk from a plausible next Red response (`low`, `medium`, `high`, or `unknown`), and a role/team-composition note when material. Expand the top three; keep the rest concise. Consecutive-pick turns are governed exclusively by §18: show individual Top 10 candidates for the current slot; after the first pick is confirmed, recalculate the second-slot Top 10 using that actual pick.
 
 Use a verified connected engine/dataset if one actually exists. If it does not, label the ranking `STRATEGIC INFERENCE`. Never invent win rates, pick rates, sample counts, numeric scores, or claim the executable ChesStars engine is integrated. Missing matchup data is `unknown`, not `even`.
 
@@ -171,8 +171,8 @@ Give a clear summary of the decisive reasons, not hidden private chain-of-though
 - Start clicked: switch to LIVE; prefill only explicitly supplied already-made picks and leave every other slot UNKNOWN/WAITING.
 - Blue starts: Top 10 may appear only after Start, because Blue is then due to pick.
 - Red starts: after Start, show no Blue Top 10 while Red picks first; show it when Blue becomes due.
-- Red-first order: Blue turns are 2, 3, and 6; show pair-aware Top 20 for Blue's consecutive turns 2 and 3; recalculate after each confirmed pick.
-- Blue-first order: Blue turns are 1, 4, and 5; show Top 10 for turn 1 and pair-aware Top 20 for consecutive turns 4 and 5.
+- Red-first order: Blue turns are 2, 3, and 6; show an individual Top 10 for turn 2, then recalculate a new individual Top 10 for turn 3 after turn 2 is confirmed.
+- Blue-first order: Blue turns are 1, 4, and 5; show an individual Top 10 for turn 1 and separate individual Top 10 lists for turns 4 and 5, recalculating after turn 4 is confirmed.
 - When Red is due to make two consecutive picks, never invent either pick; show the observed count (0/2 or 1/2) and wait for confirmation before advancing to Blue's next turn.
 - The LIVE update textarea accepts both explicit observed pick updates and query-only requests; query-only requests never mutate the board.
 - Any new observed ban/pick: exclude it and recompute the full Top 10 when Blue is next.
@@ -278,38 +278,35 @@ For every LIVE response, identify the **first unconfirmed global position**. Tha
 
 The assistant should not nag for missing information. The embedded LIVE update panel is the way to provide the missing observed action. Its placeholder should make clear that the user can report one or more confirmed picks or merely ask for the next recommendation.
 
-## 18. Pair-first Top 20 for Blue's consecutive picks — show both picks together
+## 18. Sequential Top 10 for every Blue pick — individual candidates only
 
-When Blue is scheduled to make two consecutive picks, the recommendation must show a **complete proposed two-pick sequence** for each option. Do not show twenty unrelated single-brawler candidates with only a vague note about synergy.
+When Blue is scheduled to make two consecutive picks, recommendations remain **two separate pick decisions**, not a pre-built team composition.
 
-### Before either Blue pick is confirmed
+### Before the first Blue pick is confirmed
 
-Show up to 20 ranked PAIRS in this format:
-
-| Rank | Blue pick 1 — proposed | Blue pick 2 — proposed | Why this pair works |
-|---|---|---|---|
-| 1 | Brawler A | Brawler B | concise role/map/matchup synergy |
-| 2 | Brawler C | Brawler D | concise complementary roles |
-
-Each row is one alternative two-pick plan for the two consecutive Blue slots. Both names are `RECOMMENDED`, not observed. Rank the whole pair, not each member independently. Consider map/mode, bans, confirmed Red picks, role coverage, synergy, counter exposure, and how the first pick protects or enables the second. Each pair must contain two different brawlers, and every row in the table must be disjoint from every other row: a brawler may appear only once across the entire table. Skip overlapping pairs and continue down the quality ranking. If fewer than 20 strong disjoint pairs exist, show fewer; never pad, repeat, or invent statistical scores. Keep explanations short so the list remains readable on mobile.
-
-The board itself must still show both Blue slots as `UNKNOWN / WAITING`. Never write either recommendation into the observed-pick slots. Make the sequence explicit: `СЛОТ 1 → СЛОТ 2`.
+- Show exactly one ranked list of up to 10 **individual brawlers for the current slot**.
+- Rank each brawler independently for this pick using map/mode fit, bans, confirmed enemy picks, pick order, flexibility, and available matchup evidence.
+- Do not generate, display, or describe complete two-brawler pairs, pair tables, Top 20 pair plans, hypothetical lineups, or a proposed 3v3 composition.
+- Do not present a candidate as a locked teammate or assume that a hypothetical second pick will be available later.
+- The list is for the current first slot only. The board remains unchanged until the user confirms an actual pick.
 
 ### After Blue confirms the first pick
 
-Discard the pair list. Keep the confirmed first pick as `OBSERVED`, then show up to 20 ranked candidates for **only the second slot**, each evaluated against the actual confirmed first teammate, remaining role needs, map/mode, and revealed enemies. Do not suggest another first pick or retain a hypothetical partner list.
+- Mark only that confirmed brawler as OBSERVED in the correct Blue slot.
+- Recalculate and show a fresh Top 10 of up to 10 **individual candidates for the second slot only**.
+- The second-slot ranking must explicitly account for the actual first Blue pick: strengthen its best qualities, cover its weaknesses, add complementary role/utility, improve map/mode coverage, and account for revealed Red picks and counter-risk.
+- The second list must not repeat the confirmed first pick, any ban, or any pick already made by either team.
+- Do not keep, repeat, or reconstruct the previous list as a pair table. Do not propose a complete composition instead of ranking candidates for this one slot.
 
 ### After Blue confirms the second pick
 
-Close the pair, advance to the next global sequence slot, and wait for any intervening Red picks. The board now shows both actual Blue picks as `OBSERVED`.
+Close the consecutive segment, advance to the next global sequence slot, and wait for any intervening Red picks. The board shows both actual Blue picks as OBSERVED.
 
-This applies to both possible first-pick branches:
-- Red starts: Blue has consecutive slots at global picks #2 and #3.
-- Blue starts: Blue has consecutive slots at global picks #4 and #5.
+This applies to both snake-order branches:
+- Red starts: Blue picks global turns #2 and #3.
+- Blue starts: Blue picks global turns #4 and #5.
 
-On Blue's single-pick turns (Blue #1 when Blue starts, or Blue #3 when Red starts), use the normal Top 10.
-
-**Never confuse a proposed pair with confirmed picks.** Every member of every proposed pair is visibly labelled `RECOMMENDED`; the observed board remains unchanged until the user confirms the first pick. Once the first is confirmed, only the second-slot candidate list is shown.
+**Hard rule:** one legal Blue turn = one ranked list of individual candidates for that exact slot. The next list is recalculated from the newly confirmed board. Never recommend a ready-made team composition when the user asks which brawler to pick next.
 
 ## 19. LIVE input control — exact behaviour
 
@@ -342,7 +339,7 @@ After the draft has started, do not append generic commentary, repeated explanat
 The user wants the panel to render smoothly while the assistant writes. Keep the response compact and structurally stable:
 - Render one outer LIVE panel and keep its section order fixed across updates. Do not repeatedly rebuild or duplicate the whole board in prose.
 - Show the board and next-turn status first, then the update control, then only the recommendation valid for that turn, then the teammate message.
-- For a Blue double-pick turn, render one compact 20-row pair list; each row contains exactly two proposed brawlers and one short reason. Avoid long paragraphs per row, huge tables with nested cards, or repeating the same explanation.
+- For a Blue double-pick turn, render one compact list of up to 10 individual candidates for the current slot; after confirmation, replace it with a newly calculated list for the next slot. Avoid long paragraphs per row, huge tables with nested cards, or repeating the same explanation.
 - Keep recommendation descriptions concise (one short reason per row; expand only the top three when `@Рассуждение` is requested).
 - Use stable component structure and stable keys for repeated rows. Do not change control IDs or reorder the input panel between updates. Keep the LIVE textarea and submit control in the same position.
 - Do not use decorative animations, timers, repeated refreshes, or simulated live typing effects. Do not emit partial/unfinished markup, duplicate headings, or multiple competing versions of the same list.
