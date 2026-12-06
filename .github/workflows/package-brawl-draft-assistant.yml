@@ -20,14 +20,14 @@ jobs:
       - name: Build plugin archive
         run: |
           cd brawl-draft-assistant
-          zip -r ../brawl-draft-assistant-v0.4.12.zip .
+          zip -r ../brawl-draft-assistant-v0.4.13.zip .
 
       - name: Publish release asset
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="brawl-draft-assistant-v0.4.12"
+          TAG="brawl-draft-assistant-v0.4.13"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" \
-            --title "Brawl Draft Assistant v0.4.12" \
+            --title "Brawl Draft Assistant v0.4.13" \
             --notes "Public distribution package for creating a private ChatGPT copy. Heuristic recommendations are not measured statistics."
-          gh release upload "$TAG" brawl-draft-assistant-v0.4.12.zip --clobber
+          gh release upload "$TAG" brawl-draft-assistant-v0.4.13.zip --clobber
